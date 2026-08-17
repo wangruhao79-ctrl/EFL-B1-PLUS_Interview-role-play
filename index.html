@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFL B1+ | Unit 6: Our Working World and Life - Job Interview Practice</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-light: #64748b;
+            
+            --color-primary: #4f46e5;      /* Indigo */
+            --color-primary-light: #e0e7ff;
+            --color-primary-dark: #3730a3;
+            
+            --color-barista: #b45309;      /* Warm Amber for Barista */
+            --color-barista-light: #fef3c7;
+            
+            --color-ta: #0369a1;           /* Blue for Teaching Assistant */
+            --color-ta-light: #e0f2fe;
+            
+            --color-event: #b91c1c;        /* Red for Event Staff */
+            --color-event-light: #fee2e2;
+            
+            --color-receptionist: #0f766e; /* Teal for Receptionist */
+            --color-receptionist-light: #ccfbf1;
+            
+            --interviewer-color: #7c3aed;  /* Purple */
+            --interviewer-bg: #f5f3ff;
+            --interviewer-border: #ddd6fe;
+            
+            --interviewee-color: #e11d48;  /* Rose/Red */
+            --interviewee-bg: #fff1f2;
+            --interviewee-border: #fecdd3;
+            
+            --border-color: #e2e8f0;
+            --border-radius-lg: 16px;
+            --border-radius-md: 12px;
+            --border-radius-sm: 8px;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Header Style */
+        header {
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 40px 24px;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .badge {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            font-weight: 400;
+        }
+
+        /* Step Headers */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .step-num {
+            background-color: var(--color-primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* 1. Job Cards Grid */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .job-card {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .job-card.active {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        /* Dynamic Job Card Colors */
+        .job-card[data-job="barista"]::before { background-color: var(--color-barista); }
+        .job-card[data-job="barista"].active { border-color: var(--color-barista); }
+        .job-card[data-job="barista"] .job-icon { background-color: var(--color-barista-light); color: var(--color-barista); }
+        
+        .job-card[data-job="ta"]::before { background-color: var(--color-ta); }
+        .job-card[data-job="ta"].active { border-color: var(--color-ta); }
+        .job-card[data-job="ta"] .job-icon { background-color: var(--color-ta-light); color: var(--color-ta); }
+
+        .job-card[data-job="event"]::before { background-color: var(--color-event); }
+        .job-card[data-job="event"].active { border-color: var(--color-event); }
+        .job-card[data-job="event"] .job-icon { background-color: var(--color-event-light); color: var(--color-event); }
+
+        .job-card[data-job="receptionist"]::before { background-color: var(--color-receptionist); }
+        .job-card[data-job="receptionist"].active { border-color: var(--color-receptionist); }
+        .job-card[data-job="receptionist"] .job-icon { background-color: var(--color-receptionist-light); color: var(--color-receptionist); }
+
+        .job-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .job-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .job-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .job-card .benefits-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-right: 6px;
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        .select-btn {
+            margin-top: 20px;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: none;
+            padding: 10px;
+            border-radius: var(--border-radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .job-card.active .select-btn {
+            background-color: var(--text-primary);
+            color: white;
+        }
+
+        /* 2. Interactive Simulator Section */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .workspace-panel {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .workspace-panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 100%;
+            border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg);
+        }
+
+        .interviewer-panel::after {
+            background-color: var(--interviewer-color);
+        }
+
+        .interviewee-panel::after {
+            background-color: var(--interviewee-color);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.4rem;
+        }
+
+        .panel-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .interviewer-panel .panel-title { color: var(--interviewer-color); }
+        .interviewer-panel .panel-badge { background-color: var(--interviewer-bg); color: var(--interviewer-color); }
+        
+        .interviewee-panel .panel-title { color: var(--interviewee-color); }
+        .interviewee-panel .panel-badge { background-color: var(--interviewee-bg); color: var(--interviewee-color); }
+
+        /* Speech/Dialogue bubble area */
+        .bubble-area {
+            background-color: var(--bg-secondary);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            border: 1px dashed var(--border-color);
+        }
+
+        .bubble-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        /* Question lists */
+        .question-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .item-row {
+            padding: 14px 16px;
+            background-color: var(--bg-primary);
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .item-row:hover {
+            transform: translateX(4px);
+            background-color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .interviewer-panel .item-row:hover {
+            border-color: var(--interviewer-color);
+            color: var(--interviewer-color);
+        }
+
+        .interviewee-panel .item-row:hover {
+            border-color: var(--interviewee-color);
+            color: var(--interviewee-color);
+        }
+
+        .item-row.selected {
+            background-color: white;
+            font-weight: 600;
+        }
+
+        .interviewer-panel .item-row.selected {
+            border-color: var(--interviewer-color);
+            color: var(--interviewer-color);
+            box-shadow: 0 0 0 2px var(--interviewer-bg);
+        }
+
+        .interviewee-panel .item-row.selected {
+            border-color: var(--interviewee-color);
+            color: var(--interviewee-color);
+            box-shadow: 0 0 0 2px var(--interviewee-bg);
+        }
+
+        .optional-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            background-color: #cbd5e1;
+            color: #475569;
+            margin-left: 8px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Sentence Builder UI */
+        .sentence-builder-container {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            background-color: #fafafa;
+            margin-top: 10px;
+        }
+
+        .builder-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .builder-form-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .builder-select, .builder-input {
+            padding: 6px 12px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        .builder-select:focus, .builder-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px var(--color-primary-light);
+        }
+
+        .builder-input {
+            flex-grow: 1;
+            min-width: 180px;
+        }
+
+        .builder-preview {
+            background-color: white;
+            border-left: 4px solid var(--interviewee-color);
+            padding: 12px 16px;
+            border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+            font-style: italic;
+            font-size: 1.05rem;
+            font-weight: 500;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 3. Handout Worksheet Section */
+        .worksheet-section {
+            background-color: var(--bg-card);
+            border-radius: var(--border-radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 48px;
+        }
+
+        .worksheet-description {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .worksheet-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .worksheet-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .worksheet-card {
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            background-color: var(--bg-primary);
+        }
+
+        .worksheet-card-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .worksheet-textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: none;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .worksheet-textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px var(--color-primary-light);
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--border-radius-sm);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        /* Tabs for stems categorization */
+        .stem-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .stem-tab {
+            padding: 6px 12px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .stem-tab.active {
+            background-color: var(--interviewee-color);
+            color: white;
+            border-color: var(--interviewee-color);
+        }
+
+        /* Print stylesheet optimizations */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                font-size: 12pt;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            header, .select-btn, .stem-tabs, .btn-group, .sentence-builder-container {
+                display: none !important;
+            }
+            .jobs-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                page-break-after: always;
+            }
+            .job-card {
+                border: 1px solid #ccc;
+                box-shadow: none !important;
+                transform: none !important;
+                padding: 15px;
+            }
+            .job-card p {
+                display: block;
+                -webkit-line-clamp: unset;
+            }
+            .workspace {
+                grid-template-columns: 1fr;
+                page-break-after: always;
+            }
+            .workspace-panel {
+                border: 1px solid #ccc;
+                box-shadow: none !important;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            .workspace-panel::after {
+                display: none;
+            }
+            .bubble-area {
+                display: none !important;
+            }
+            .item-row {
+                background: none;
+                border: none;
+                border-bottom: 1px solid #ddd;
+                padding: 8px 0;
+            }
+            .worksheet-section {
+                border: 1px solid #ccc;
+                box-shadow: none !important;
+            }
+            .worksheet-textarea {
+                border: 1px solid #999;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="header-content">
+                <span class="badge">EFL B1+ | Unit 6</span>
+                <h1>Our Working World & Life</h1>
+            </div>
+        </header>
+
+        <!-- STEP 1: JOB ADVERTISEMENTS -->
+        <section>
+            <div class="section-title">
+                <span class="step-num">1</span>
+                <h2>Explore Part-Time Job Openings</h2>
+            </div>
+            
+            <div class="jobs-grid">
+                <!-- Job 1: Barista -->
+                <div class="job-card active" data-job="barista" onclick="selectJob('barista')">
+                    <div>
+                        <div class="job-header">
+                            <div class="job-icon">☕</div>
+                            <div>
+                                <h3 class="job-title">Café Barista</h3>
+                            </div>
+                        </div>
+                        <p><strong>Job Description:</strong> Prepare coffee and other drinks, take orders, and serve customers. Must be friendly and able to work in a fast-paced environment.</p>
+                    </div>
+                    <div>
+                        <div>
+                            <span class="benefits-tag">Free drinks</span>
+                            <span class="benefits-tag">Employee discount</span>
+                            <span class="benefits-tag">Training provided</span>
+                        </div>
+                        <button class="select-btn">Select for Practice</button>
+                    </div>
+                </div>
+
+                <!-- Job 2: Teaching Assistant -->
+                <div class="job-card" data-job="ta" onclick="selectJob('ta')">
+                    <div>
+                        <div class="job-header">
+                            <div class="job-icon">🎓</div>
+                            <div>
+                                <h3 class="job-title">English Teaching Assistant</h3>
+                            </div>
+                        </div>
+                        <p><strong>Job Description:</strong> Assist foreign teachers in class, help students with speaking practice, and prepare learning materials.</p>
+                    </div>
+                    <div>
+                        <div>
+                            <span class="benefits-tag">Teaching experience</span>
+                            <span class="benefits-tag">English improvement</span>
+                            <span class="benefits-tag">Supportive environment</span>
+                        </div>
+                        <button class="select-btn">Select for Practice</button>
+                    </div>
+                </div>
+
+                <!-- Job 3: Event Staff -->
+                <div class="job-card" data-job="event" onclick="selectJob('event')">
+                    <div>
+                        <div class="job-header">
+                            <div class="job-icon">🎪</div>
+                            <div>
+                                <h3 class="job-title">Event Staff</h3>
+                            </div>
+                        </div>
+                        <p><strong>Job Description:</strong> Help set up and organize events, welcome guests, and assist with activities. Must be energetic and able to stand for long hours.</p>
+                    </div>
+                    <div>
+                        <div>
+                            <span class="benefits-tag">Free meals</span>
+                            <span class="benefits-tag">Networking</span>
+                            <span class="benefits-tag">Fun atmosphere</span>
+                        </div>
+                        <button class="select-btn">Select for Practice</button>
+                    </div>
+                </div>
+
+                <!-- Job 4: Receptionist -->
+                <div class="job-card" data-job="receptionist" onclick="selectJob('receptionist')">
+                    <div>
+                        <div class="job-header">
+                            <div class="job-icon">📞</div>
+                            <div>
+                                <h3 class="job-title">Receptionist</h3>
+                            </div>
+                        </div>
+                        <p><strong>Job Description:</strong> Answer phone calls, greet visitors, schedule appointments, and provide information about services. Must have good communication skills.</p>
+                    </div>
+                    <div>
+                        <div>
+                            <span class="benefits-tag">Comfortable work environment</span>
+                            <span class="benefits-tag">Steady hours</span>
+                            <span class="benefits-tag">Meet new people</span>
+                        </div>
+                        <button class="select-btn">Select for Practice</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: INTERACTIVE PRACTICE SIMULATOR -->
+        <section>
+            <div class="section-title">
+                <span class="step-num">2</span>
+                <h2>Roleplay Simulator: <span id="current-job-title" style="color: var(--color-primary)">Café Barista</span></h2>
+            </div>
+
+            <div class="workspace">
+                <!-- Interviewer Panel -->
+                <div class="workspace-panel interviewer-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span>💬</span>
+                            <h3>The Interviewer</h3>
+                        </div>
+                        <span class="panel-badge">Questions to Ask</span>
+                    </div>
+
+                    <div class="bubble-area">
+                        <p class="bubble-text" id="interviewer-bubble">Click on a question below to view it.</p>
+                    </div>
+
+                    <div class="question-list" id="interviewer-questions">
+                        <!-- Questions will load dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Interviewee Panel -->
+                <div class="workspace-panel interviewee-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span>🙋</span>
+                            <h3>The Interviewee</h3>
+                        </div>
+                        <span class="panel-badge">Answers & Questions</span>
+                    </div>
+
+                    <div class="stem-tabs">
+                        <button class="stem-tab active" onclick="switchStemTab('interest')">Express Interest</button>
+                        <button class="stem-tab" onclick="switchStemTab('salary')">Salary</button>
+                        <button class="stem-tab" onclick="switchStemTab('hours')">Working Hours</button>
+                        <button class="stem-tab" onclick="switchStemTab('compare')">Pros & Cons</button>
+                        <button class="stem-tab" onclick="switchStemTab('ask')">Ask Interviewer</button>
+                    </div>
+
+                    <!-- Sentence list for Interviewee -->
+                    <div class="question-list" id="interviewee-items">
+                        <!-- Dynamic items loaded based on tab -->
+                    </div>
+
+                    <!-- Sentence Builder Arena -->
+                    <div class="sentence-builder-container" id="sentence-builder-area">
+                        <div class="builder-title">Interactive Sentence Builder</div>
+                        <div class="builder-form-row" id="builder-form">
+                            <!-- Dropdowns and inputs dynamic -->
+                        </div>
+                        <div class="builder-preview">
+                            <span id="builder-preview-text">Choose a stem to start building.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: DIGITAL PREPARATION HANDOUT -->
+        <section class="worksheet-section">
+            <div class="section-title">
+                <span class="step-num">3</span>
+                <h2>Personal Interview Prep Notes</h2>
+            </div>
+            <p class="worksheet-description">Fill out these notes to prepare for your speaking activity. Your notes are automatically saved to your browser so you won't lose them.</p>
+
+            <div class="worksheet-grid">
+                <div class="worksheet-card">
+                    <h3 class="worksheet-card-title">💪 Candidate Strengths</h3>
+                    <textarea class="worksheet-textarea" id="note-strengths" placeholder="Write down your personal skills and experience that make you suitable for the job (e.g. friendly, good communication skills, hardworking)..."></textarea>
+                </div>
+                <div class="worksheet-card">
+                    <h3 class="worksheet-card-title">⚠️ Candidate Weaknesses</h3>
+                    <textarea class="worksheet-textarea" id="note-weaknesses" placeholder="Write down areas you can improve or constraints you have (e.g. lack of experience, busy during exam weeks, cannot stand for too long)..."></textarea>
+                </div>
+            </div>
+
+            <div class="worksheet-grid">
+                <div class="worksheet-card">
+                    <h3 class="worksheet-card-title">🎯 My Job Choice</h3>
+                    <textarea class="worksheet-textarea" id="note-choice" placeholder="Which job do you prefer? (e.g., I'd prefer Café Barista...)"></textarea>
+                </div>
+                <div class="worksheet-card">
+                    <h3 class="worksheet-card-title">💡 Why? (Skills & Interests)</h3>
+                    <textarea class="worksheet-textarea" id="note-why" placeholder="Explain your reasons using sentence stems: I think Café Barista is a good choice because..."></textarea>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="clearNotes()">🧹 Clear Notes</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ Print Handout / Save PDF</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- JS Logic -->
+    <script>
+        // Data sources
+        const jobsData = {
+            barista: {
+                title: "Café Barista",
+                icon: "☕",
+                class: "barista",
+                desc: "Prepare coffee and other drinks, take orders, and serve customers. Must be friendly and able to work in a fast-paced environment.",
+                benefits: ["Free drinks", "Employee discount", "Training provided"],
+                interviewerQuestions: [
+                    "Can I ask you why you're interested in this job as a Café Barista?",
+                    "What experience do you have that could be useful in the barista job?",
+                    "What personal skills do you have that you think would help you serve coffee and handle busy times?",
+                    "Is there anything you want to ask me about working in our coffee shop?",
+                    "[Optional] How do you handle difficult or demanding customers?",
+                    "[Optional] Are you comfortable working early morning shifts starting at 6:00 AM?",
+                    "[Optional] How do you manage your time between work and university studies?"
+                ],
+                intervieweeQuestions: [
+                    "What benefits do employees get?",
+                    "How much is the salary per hour?",
+                    "Can I choose my working shifts?",
+                    "Do I have to work on weekends?",
+                    "Do baristas have to wear a uniform?",
+                    "How many hours do I need to work each day?",
+                    "Is transportation or meal support provided?",
+                    "[Optional] Is there a training period, and is it paid?",
+                    "[Optional] What is the dress code policy for employees?"
+                ]
+            },
+            ta: {
+                title: "English Teaching Assistant",
+                icon: "🎓",
+                class: "ta",
+                desc: "Assist foreign teachers in class, help students with speaking practice, and prepare learning materials.",
+                benefits: ["Gain teaching experience", "Improve English skills", "Supportive working environment"],
+                interviewerQuestions: [
+                    "Can I ask you why you're interested in working as an English Teaching Assistant?",
+                    "What experience do you have in teaching or supporting students that could be useful?",
+                    "What personal skills do you have that you think would help you assist foreign teachers and students?",
+                    "Is there anything you want to ask me about our class schedules or curriculum?",
+                    "[Optional] How do you handle a student who is distracted or not participating in class?",
+                    "[Optional] What is your English proficiency level, particularly in speaking and listening?",
+                    "[Optional] Are you available to work on weekends for extra classes?"
+                ],
+                intervieweeQuestions: [
+                    "What benefits do teaching assistants get?",
+                    "How much is the salary per hour?",
+                    "Can I choose my working shifts to match my university hours?",
+                    "Do I have to work on weekends or late evening classes?",
+                    "Do teaching assistants have to wear a uniform or dress formally?",
+                    "How many hours do I need to work each day?",
+                    "Is transportation or meal support provided?",
+                    "[Optional] Will I be working with young children or older teenagers?",
+                    "[Optional] Do you provide teaching materials or do I need to prepare them myself?"
+                ]
+            },
+            event: {
+                title: "Event Staff",
+                icon: "🎪",
+                class: "event",
+                desc: "Help set up and organize events, welcome guests, and assist with activities. Must be energetic and able to stand for long hours.",
+                benefits: ["Free meals during events", "Chance to meet new people", "Fun working atmosphere"],
+                interviewerQuestions: [
+                    "Can I ask you why you're interested in working as Event Staff?",
+                    "What experience do you have in teamwork or organizing events?",
+                    "What personal skills do you have that help you stay energetic and handle long hours on your feet?",
+                    "Is there anything you want to ask me about the types of events we host?",
+                    "[Optional] How would you deal with a guest who is lost or asking for directions you do not know?",
+                    "[Optional] Are you comfortable working late evening shifts, especially during weekend concerts or festivals?",
+                    "[Optional] Can you work well under pressure when an event becomes very crowded?"
+                ],
+                intervieweeQuestions: [
+                    "What benefits do event staff get?",
+                    "How much is the salary per hour?",
+                    "Can I choose which events I want to work at?",
+                    "Do I have to work on weekends or late-night events?",
+                    "Do event staff have to wear a staff uniform or dress code?",
+                    "How many hours do event shifts usually last?",
+                    "Is transportation or meal support provided for late night events?",
+                    "[Optional] How far in advance will I receive the schedule for upcoming events?",
+                    "[Optional] What are the physical demands of this role during set-up?"
+                ]
+            },
+            receptionist: {
+                title: "Receptionist",
+                icon: "📞",
+                class: "receptionist",
+                desc: "Answer phone calls, greet visitors, schedule appointments, and provide information about services. Must have good communication skills.",
+                benefits: ["Comfortable work environment", "Steady working hours", "Opportunities to meet people"],
+                interviewerQuestions: [
+                    "Can I ask you why you're interested in working as a Receptionist?",
+                    "What experience do you have in customer service or office administration?",
+                    "What personal skills do you have that help you stay organized and communicate professionally?",
+                    "Is there anything you want to ask me about our office environment?",
+                    "[Optional] How do you handle multiple tasks at once, like answering the phone while greeting a visitor?",
+                    "[Optional] Are you familiar with standard office software like Excel, Word, or booking calendars?",
+                    "[Optional] What would you do if a visitor is angry or complains about our services?"
+                ],
+                intervieweeQuestions: [
+                    "What benefits do receptionists get?",
+                    "How much is the salary per hour?",
+                    "Can I choose my working shifts?",
+                    "Do I have to work on weekends?",
+                    "Do receptionists have to wear a uniform or formal wear?",
+                    "How many hours do I need to work each day?",
+                    "Is transportation or meal support provided?",
+                    "[Optional] What kind of training is provided for learning the booking system?",
+                    "[Optional] How busy does the reception desk typically get during weekdays?"
+                ]
+            }
+        };
+
+        // Sentence stems for Interviewee
+        const sentenceStems = {
+            interest: [
+                {
+                    text: "I'm considering applying for {job} because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'job', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'I enjoy interacting with people / I want to practice teaching' }
+                    ]
+                },
+                {
+                    text: "I think {job} might be a good option for me since {reason}.",
+                    fields: [
+                        { type: 'select', label: 'job', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'I am looking for steady working hours / I want to improve my speaking skills' }
+                    ]
+                },
+                {
+                    text: "I was thinking about working as a {job} because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'job', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'the working atmosphere seems fun and friendly' }
+                    ]
+                },
+                {
+                    text: "One job that caught my attention is {job} because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'job', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'it offers a chance to meet interesting new people' }
+                    ]
+                }
+            ],
+            salary: [
+                {
+                    text: "The salary for this job is quite {level}, but {condition}.",
+                    fields: [
+                        { type: 'select', label: 'level', options: ['high', 'low', 'reasonable'] },
+                        { type: 'input', label: 'condition', placeholder: 'the working experience is worth the effort' }
+                    ]
+                },
+                {
+                    text: "I'd prefer a job that pays at least {amount} per hour because {reason}.",
+                    fields: [
+                        { type: 'input', label: 'amount', placeholder: '15 dollars / 50,000 VND' },
+                        { type: 'input', label: 'reason', placeholder: 'I need to pay for my university books and accommodation' }
+                    ]
+                },
+                {
+                    text: "This job offers a good salary, but I'm not sure if it's worth the {workload}.",
+                    fields: [
+                        { type: 'input', label: 'workload', placeholder: 'long hours / high level of stress / night shifts' }
+                    ]
+                },
+                {
+                    text: "Even though the pay is low, it might still be a good choice because {reason}.",
+                    fields: [
+                        { type: 'input', label: 'reason', placeholder: 'I can improve my English and communication skills' }
+                    ]
+                }
+            ],
+            hours: [
+                {
+                    text: "The working hours seem {type}, which could be a {judgment} thing because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'type', options: ['flexible', 'strict', 'unpredictable'] },
+                        { type: 'select', label: 'judgment', options: ['good', 'bad', 'helpful'] },
+                        { type: 'input', label: 'reason', placeholder: 'I have to attend my university classes during weekdays' }
+                    ]
+                },
+                {
+                    text: "I don't mind working {shifts}, but {exception}.",
+                    fields: [
+                        { type: 'select', label: 'shifts', options: ['weekends', 'evenings', 'early mornings'] },
+                        { type: 'input', label: 'exception', placeholder: 'I need to study for exams during Sundays' }
+                    ]
+                },
+                {
+                    text: "I'd rather have a job with a flexible schedule because {reason}.",
+                    fields: [
+                        { type: 'input', label: 'reason', placeholder: 'my university timetable changes every semester' }
+                    ]
+                },
+                {
+                    text: "This job requires long shifts, so I'm not sure if I'd have enough free time for {activity}.",
+                    fields: [
+                        { type: 'input', label: 'activity', placeholder: 'my hobbies / family time / school homework' }
+                    ]
+                }
+            ],
+            compare: [
+                {
+                    text: "One advantage of this job is {pros}, but a disadvantage is {cons}.",
+                    fields: [
+                        { type: 'input', label: 'pros', placeholder: 'the supportive working environment' },
+                        { type: 'input', label: 'cons', placeholder: 'having to stand for long hours' }
+                    ]
+                },
+                {
+                    text: "This job is better than {otherJob} because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'otherJob', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'it has steady working hours and a comfortable workspace' }
+                    ]
+                },
+                {
+                    text: "While this job has {benefit}, it also comes with {challenge}.",
+                    fields: [
+                        { type: 'input', label: 'benefit', placeholder: 'free drinks and training' },
+                        { type: 'input', label: 'challenge', placeholder: 'working in a fast-paced and stressful environment' }
+                    ]
+                },
+                {
+                    text: "If I had to choose between {jobA} and {jobB}, I'd pick {chosenJob} because {reason}.",
+                    fields: [
+                        { type: 'select', label: 'jobA', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'select', label: 'jobB', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'select', label: 'chosenJob', options: ['Café Barista', 'English Teaching Assistant', 'Event Staff', 'Receptionist'] },
+                        { type: 'input', label: 'reason', placeholder: 'it matches my communication skills much better' }
+                    ]
+                }
+            ]
+        };
+
+        // App state variables
+        let selectedJobKey = 'barista';
+        let activeStemTab = 'interest';
+        let selectedStemIndex = 0;
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            loadNotes();
+            renderInterviewerQuestions();
+            switchStemTab('interest');
+            setupNotesAutosave();
+        });
+
+        // Job Selection
+        function selectJob(jobKey) {
+            selectedJobKey = jobKey;
+            
+            // Toggle active classes on cards
+            document.querySelectorAll('.job-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.querySelector(`.job-card[data-job="${jobKey}"]`).classList.add('active');
+
+            // Update interactive workspace title
+            document.getElementById('current-job-title').innerText = jobsData[jobKey].title;
+
+            // Re-render components
+            renderInterviewerQuestions();
+            if (activeStemTab === 'ask') {
+                renderIntervieweeQuestions();
+            } else {
+                renderStemList();
+            }
+            
+            // Clear bubbles
+            document.getElementById('interviewer-bubble').innerText = "Click on a question below to view it.";
+        }
+
+        // Render Interviewer Questions
+        function renderInterviewerQuestions() {
+            const listContainer = document.getElementById('interviewer-questions');
+            listContainer.innerHTML = '';
+            
+            const questions = jobsData[selectedJobKey].interviewerQuestions;
+            questions.forEach((q, idx) => {
+                const item = document.createElement('div');
+                item.className = 'item-row';
+                
+                if (q.startsWith('[Optional]')) {
+                    const cleanText = q.replace('[Optional] ', '');
+                    item.innerHTML = `
+                        <span>${cleanText}</span>
+                        <span class="optional-badge">Optional</span>
+                    `;
+                } else {
+                    item.innerHTML = `<span>${q}</span>`;
+                }
+                
+                item.onclick = () => selectInterviewerQuestion(q, item);
+                listContainer.appendChild(item);
+            });
+        }
+
+        // Select and display interviewer question in speech bubble
+        function selectInterviewerQuestion(q, el) {
+            document.querySelectorAll('.interviewer-panel .item-row').forEach(row => row.classList.remove('selected'));
+            el.classList.add('selected');
+            
+            const cleanText = q.replace('[Optional] ', '');
+            document.getElementById('interviewer-bubble').innerText = cleanText;
+        }
+
+        // Switch Interviewee Tabs
+        function switchStemTab(tabName) {
+            activeStemTab = tabName;
+            
+            // Toggle active class on tabs
+            document.querySelectorAll('.stem-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if(tab.getAttribute('onclick').includes(tabName)) {
+                    tab.classList.add('active');
+                }
+            });
+
+            if (tabName === 'ask') {
+                document.getElementById('sentence-builder-area').style.display = 'none';
+                renderIntervieweeQuestions();
+            } else {
+                document.getElementById('sentence-builder-area').style.display = 'block';
+                renderStemList();
+            }
+        }
+
+        // Render Stems list based on Tab
+        function renderStemList() {
+            const listContainer = document.getElementById('interviewee-items');
+            listContainer.innerHTML = '';
+
+            const stems = sentenceStems[activeStemTab];
+            stems.forEach((stem, idx) => {
+                const cleanDisplay = stem.text.replace(/\{(\w+)\}/g, '_____');
+                const item = document.createElement('div');
+                item.className = `item-row ${idx === selectedStemIndex ? 'selected' : ''}`;
+                item.innerHTML = `<span>${cleanDisplay}</span>`;
+                item.onclick = () => selectStem(idx);
+                listContainer.appendChild(item);
+            });
+
+            selectStem(0);
+        }
+
+        // Render Interviewee Questions (Image 3 + Optional ones)
+        function renderIntervieweeQuestions() {
+            const listContainer = document.getElementById('interviewee-items');
+            listContainer.innerHTML = '';
+
+            const questions = jobsData[selectedJobKey].intervieweeQuestions;
+            questions.forEach(q => {
+                const item = document.createElement('div');
+                item.className = 'item-row';
+                
+                if (q.startsWith('[Optional]')) {
+                    const cleanText = q.replace('[Optional] ', '');
+                    item.innerHTML = `
+                        <div>
+                            <strong>${cleanText}</strong>
+                        </div>
+                        <span class="optional-badge">Optional</span>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div>
+                            <strong>${q}</strong>
+                        </div>
+                    `;
+                }
+                listContainer.appendChild(item);
+            });
+        }
+
+        // Select stem for building
+        function selectStem(idx) {
+            selectedStemIndex = idx;
+            document.querySelectorAll('#interviewee-items .item-row').forEach((row, i) => {
+                row.classList.toggle('selected', i === idx);
+            });
+
+            buildForm();
+        }
+
+        // Build the dynamic inputs based on selected stem
+        function buildForm() {
+            const container = document.getElementById('builder-form');
+            container.innerHTML = '';
+            
+            const stem = sentenceStems[activeStemTab][selectedStemIndex];
+            
+            // Extract placeholders
+            const matches = stem.text.match(/\{(\w+)\}/g) || [];
+            
+            let textParts = stem.text.split(/\{\w+\}/);
+            
+            textParts.forEach((part, i) => {
+                if (part) {
+                    const textSpan = document.createElement('span');
+                    textSpan.innerText = part;
+                    container.appendChild(textSpan);
+                }
+                
+                if (i < matches.length) {
+                    const fieldName = matches[i].replace(/[\{\}]/g, '');
+                    const fieldDef = stem.fields.find(f => f.label === fieldName);
+                    
+                    if (fieldDef.type === 'select') {
+                        const selectEl = document.createElement('select');
+                        selectEl.className = 'builder-select';
+                        selectEl.id = `field-${fieldName}`;
+                        selectEl.onchange = updateSentencePreview;
+                        
+                        fieldDef.options.forEach(opt => {
+                            const option = document.createElement('option');
+                            option.value = opt;
+                            option.innerText = opt;
+                            // Set default selected option for matching context
+                            if (opt === jobsData[selectedJobKey].title) {
+                                option.selected = true;
+                            }
+                            selectEl.appendChild(option);
+                        });
+                        container.appendChild(selectEl);
+                    } else {
+                        const inputEl = document.createElement('input');
+                        inputEl.className = 'builder-input';
+                        inputEl.type = 'text';
+                        inputEl.id = `field-${fieldName}`;
+                        inputEl.placeholder = fieldDef.placeholder;
+                        inputEl.oninput = updateSentencePreview;
+                        
+                        container.appendChild(inputEl);
+                    }
+                }
+            });
+
+            updateSentencePreview();
+        }
+
+        // Update preview from form fields
+        function updateSentencePreview() {
+            const stem = sentenceStems[activeStemTab][selectedStemIndex];
+            let builtSentence = stem.text;
+            
+            const matches = stem.text.match(/\{(\w+)\}/g) || [];
+            matches.forEach(m => {
+                const fieldName = m.replace(/[\{\}]/g, '');
+                const el = document.getElementById(`field-${fieldName}`);
+                let val = '';
+                
+                if (el) {
+                    val = el.value.trim();
+                    if (!val) val = `[${fieldName}]`;
+                }
+                
+                builtSentence = builtSentence.replace(m, val);
+            });
+
+            document.getElementById('builder-preview-text').innerText = builtSentence;
+        }
+
+        // Auto-save worksheet notes
+        function setupNotesAutosave() {
+            const textareas = ['note-strengths', 'note-weaknesses', 'note-choice', 'note-why'];
+            textareas.forEach(id => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    localStorage.setItem(`efl_b1_job_${id}`, e.target.value);
+                });
+            });
+        }
+
+        // Load notes from localStorage
+        function loadNotes() {
+            const textareas = ['note-strengths', 'note-weaknesses', 'note-choice', 'note-why'];
+            textareas.forEach(id => {
+                const saved = localStorage.getItem(`efl_b1_job_${id}`);
+                if (saved) {
+                    document.getElementById(id).value = saved;
+                }
+            });
+        }
+
+        // Clear notes
+        function clearNotes() {
+            if (confirm("Are you sure you want to clear all your notes?")) {
+                const textareas = ['note-strengths', 'note-weaknesses', 'note-choice', 'note-why'];
+                textareas.forEach(id => {
+                    document.getElementById(id).value = '';
+                    localStorage.removeItem(`efl_b1_job_${id}`);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
